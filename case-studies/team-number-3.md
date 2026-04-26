@@ -47,4 +47,3 @@ Our first pass risked sounding too generic, like a normal marketing newsletter i
 
 ---
 
-*Submitted for BADM 350, Spring 2026.*
