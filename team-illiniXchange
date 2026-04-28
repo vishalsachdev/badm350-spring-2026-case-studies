@@ -1,0 +1,26 @@
+Team IlliniXchange — Launch Ops Daily
+Project: IlliniXchange, a UIUC-only marketplace where students can buy, sell, and barter textbooks, dorm items, tickets, and other campus-relevant goods
+Built by: Jocelyn and Mia
+Automation type: Operations
+
+Product
+IlliniXchange is a student marketplace built for the University of Illinois community where students can barter and sell items. It is designed for UIUC students who want a campus-specific place to trade with other verified students instead of using broad platforms like Facebook Marketplace or eBay.
+
+Automation
+This automation runs a daily launch-operations check on the repo. It reviews git state, recent changes, marketing-content freshness, landing-page and content alignment, Supabase migration/function readiness, and obvious deployment blockers, then summarizes what matters most and recommends the next three actions. If it makes useful repo changes, it commits and pushes them so the team can see the updated state in GitHub.
+
+Prompt used
+Review the illini-x-change repo for launch operations readiness based on the module 3.2 operations automation. Check git status, unpushed or divergent branch state, recent commits, marketing-content freshness, landing-page/content sync, Supabase migration and function readiness, and any obvious build or deployment blockers. Summarize the current state, identify the top 3 next actions, and if you make repo changes that improve the project, commit them and push them to the appropriate Git branch when complete.
+
+Inner / outer loop
+Inner loop (AI execution): Codex inspects the repository, checks branch status, looks at recent commits and changed files, compares marketing content to product state, reviews Supabase setup files, identifies blockers, and writes a concise operations update. If it can safely improve something, it updates files and pushes the result.
+Outer loop (human judgment): I decide what good enough for launch means, whether a suggested action would be actually worth doing, and whether a code/content change should really be pushed versus just reported.
+Anthropic agent pattern: Orchestrator-worker
+Why this one: The automation acts like an orchestrator over several smaller repo-review tasks: source control review, content review, launch-readiness review, and deployment-readiness review. It combines those checks into one operational decision-making pass instead of doing only one narrow task.
+
+What required human judgment
+Human judgment is still needed to decide whether the automation’s priorities match our actual launch goals. For example, Codex can identify old content or deployment gaps, but a person still has to decide whether the team should focus on shipping features, polishing marketing, or setting up infrastructure first. If it ran fully unchecked, it could push “technically useful” changes that were not the most important for the business or class goals.
+
+What didn't work
+At first, we aimed for a larger automation that included email campaigns and live backend deployment, but that quickly ran into outside-platform dependency issues like Supabase tokens, database passwords, and Resend sender restrictions. That made the workflow too slow and difficult for a reliable class demo. Another issue was that pushing directly to main was not always safe because the remote branch had moved, so git automation needed more caution than expected. I also learned that “review the repo and fix things” was too broad; the automation became much better once the prompt was narrowed to launch-ops status, top actions, and safe push behavior.
+
