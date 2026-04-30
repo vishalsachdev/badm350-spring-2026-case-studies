@@ -1,0 +1,11 @@
+version = 1
+id = "illinixchange-daily-digest"
+kind = "cron"
+name = "IlliniXchange Listings Digest"
+prompt = "Check for the required configuration first: SUPABASE_URL, SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY, TELEGRAM_BOT_TOKEN, and TELEGRAM_CHAT_ID. If any are missing, open an inbox item listing exactly which values are missing and stop. Query the Supabase listings table directly and build a daily owner summary focused only on listings activity. Report total listings, active listings, new listings in the last 24 hours, listing type mix, category mix, newest listings, stale listings older than 7 and 14 days, priced listing count, and average price where available. Add 1-3 concise business actions based on the data. Send the summary to Telegram using the configured bot token and chat ID. Also open an inbox item with the same summary so there is a record in Codex. If the listings table cannot be queried, open an inbox item explaining exactly what failed and which table, field, or credential is missing. Do not echo secrets in output."
+status = "ACTIVE"
+rrule = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;BYHOUR=9;BYMINUTE=0"
+model = "gpt-5.2"
+reasoning_effort = "medium"
+execution_environment = "worktree"
+cwds = ["/Users/jocelyn/Downloads/codex-for-badm350-main"]
